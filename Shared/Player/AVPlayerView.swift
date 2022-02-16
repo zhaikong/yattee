@@ -1,35 +1,25 @@
 import Defaults
 import SwiftUI
 
-struct Player: UIViewControllerRepresentable {
+struct AVPlayerView: UIViewControllerRepresentable {
     @EnvironmentObject<CommentsModel> private var comments
     @EnvironmentObject<NavigationModel> private var navigation
     @EnvironmentObject<PlayerModel> private var player
     @EnvironmentObject<SubscriptionsModel> private var subscriptions
 
-    var controller: PlayerViewController?
-
-    init(controller: PlayerViewController? = nil) {
-        self.controller = controller
-    }
-
-    func makeUIViewController(context _: Context) -> PlayerViewController {
-        if self.controller != nil {
-            return self.controller!
-        }
-
-        let controller = PlayerViewController()
+    func makeUIViewController(context _: Context) -> UIViewController {
+        let controller = AppleAVPlayerViewController()
 
         controller.commentsModel = comments
         controller.navigationModel = navigation
         controller.playerModel = player
         controller.subscriptionsModel = subscriptions
-        player.controller = controller
+        player.avPlayerBackend.controller = controller
 
         return controller
     }
 
-    func updateUIViewController(_: PlayerViewController, context _: Context) {
+    func updateUIViewController(_: UIViewController, context _: Context) {
         player.rebuildTVMenu()
     }
 }

@@ -1,11 +1,12 @@
 import Foundation
 import SwiftUI
 
-struct PlayerControlsView<Content: View, Toolbar: View>: View {
+struct BrowserPlayerControls<Content: View, Toolbar: View>: View {
     let content: Content
     let toolbar: Toolbar?
 
     @Environment(\.navigationStyle) private var navigationStyle
+    @EnvironmentObject<PlayerControlsModel> private var playerControls
     @EnvironmentObject<PlayerModel> private var model
 
     init(@ViewBuilder toolbar: @escaping () -> Toolbar? = { nil }, @ViewBuilder content: @escaping () -> Content) {
@@ -84,7 +85,7 @@ struct PlayerControlsView<Content: View, Toolbar: View>: View {
             ZStack(alignment: .bottom) {
                 HStack {
                     Group {
-                        if model.isPlaying {
+                        if playerControls.isPlaying {
                             Button(action: {
                                 model.pause()
                             }) {
@@ -96,9 +97,9 @@ struct PlayerControlsView<Content: View, Toolbar: View>: View {
                             }) {
                                 Label("Play", systemImage: "play.fill")
                             }
-                            .disabled(model.player.currentItem.isNil)
                         }
                     }
+                    .disabled(playerControls.isLoadingVideo)
                     .font(.system(size: 30))
                     .frame(minWidth: 30)
 
@@ -145,7 +146,7 @@ struct PlayerControlsView<Content: View, Toolbar: View>: View {
 
 struct PlayerControlsView_Previews: PreviewProvider {
     static var previews: some View {
-        PlayerControlsView {
+        BrowserPlayerControls {
             VStack {
                 Spacer()
                 Text("Hello")
