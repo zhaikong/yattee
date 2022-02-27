@@ -1,7 +1,7 @@
 import Defaults
 import SwiftUI
 
-struct AVPlayerView: UIViewControllerRepresentable {
+struct AppleAVPlayerView: UIViewControllerRepresentable {
     @EnvironmentObject<CommentsModel> private var comments
     @EnvironmentObject<NavigationModel> private var navigation
     @EnvironmentObject<PlayerModel> private var player

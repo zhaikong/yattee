@@ -1,7 +1,7 @@
 import AVKit
 import SwiftUI
 
-final class AVPlayerViewController: NSViewController {
+final class AppleAVPlayerViewController: NSViewController {
     var playerModel: PlayerModel!
     var playerView = AVPlayerView()
     var pictureInPictureDelegate = PictureInPictureDelegate()
@@ -21,7 +21,7 @@ final class AVPlayerViewController: NSViewController {
     }
 
     override func loadView() {
-        playerView.player = playerModel.avPlayer
+        playerView.player = playerModel.avPlayerBackend.avPlayer
         pictureInPictureDelegate.playerModel = playerModel
 
         playerView.allowsPictureInPicturePlayback = true
